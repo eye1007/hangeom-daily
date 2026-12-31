@@ -34,6 +34,29 @@ dialog.zoom{width:min(94vw,760px)}.zoom .inside{padding:0 12px 12px}
 @media(max-width:360px){.brand .logo{display:none}.row .flat,.row button.small{font-size:12px;padding:6px}.exam .way{font-size:13px}}
 @media(max-height:520px){footer{padding:4px 0}footer button{height:40px}}
 #zoomPaper.widePaper{min-width:0;width:max(840px,140%)}.zoom .inside>div{max-width:100%}
+#size6{display:none!important}.deskhelp{display:none}.readpane,.paperpane{min-width:0}.card.exam .paperpane>.line{margin-bottom:7px}
+@media(min-width:900px) and (orientation:landscape){
+body{--desk:min(1190px,96vw);--rhs:41%;--gap7:18px;--panel:calc(100vh - 194px);--panel:calc(100dvh - 194px - env(safe-area-inset-bottom))}
+body:has(.exam.dual)>.wrap,body:has(.exam.dual) footer .wrap,body:has(.route)>.wrap{width:var(--desk)}
+body:has(.exam.dual) footer .wrap{padding-left:calc(59% + 10px)}
+body:has(.exam.dual) footer{background:transparent;backdrop-filter:none;border:none;pointer-events:none}body:has(.exam.dual) footer button{pointer-events:auto}
+body:has(.exam.dual) main{padding-bottom:0}body:has(.exam.dual) #main>.info{display:none}
+.card.exam.dual{display:grid;grid-template-columns:minmax(0,1fr) var(--rhs);align-items:start;gap:var(--gap7);padding:0;background:none;box-shadow:none;border:0}
+.dual .paperpane,.dual .readpane{border-radius:18px;background:#fff;border:1px solid var(--line);padding:16px 20px;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;box-shadow:0 3px 16px #10332d06}
+.dual .paperpane{height:calc(var(--panel) + 64px)}.dual .readpane{height:var(--panel);padding:20px 22px}
+.dual .readpane:has(.numbers:not(:has([disabled]))){display:flex;flex-direction:column;justify-content:safe center}
+.dual .deskhelp{display:block;font-size:13px;color:#59726b;margin-top:20px;line-height:1.8}
+.dual .deskhelp b{display:block;font-size:21px;color:var(--ink);margin-bottom:6px}
+.dual .answers.numbers{width:100%;gap:8px;margin:18px 0}.dual .numbers button{min-height:52px}.dual .ask{font-size:17px;line-height:1.75}
+.dual .sheet{max-width:100%;margin:0 auto}.dual .paperpane .line{padding:0}
+.dual .numbers:has([disabled]){margin:0 0 16px}.dual .verdict{margin-top:0}
+#main .route{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:column;grid-template-rows:repeat(5,auto);gap:5px 26px}
+body:has(#main .route) footer .wrap{width:min(540px,90vw)}
+body:has(.dual) .brand small,body:has(#main .route) .brand small{display:inline}
+}
+@media(max-width:899px),(orientation:portrait){.wrap{width:min(660px,calc(100% - 20px))}.dual .paperpane .sheet{width:100%!important}}
+@media(max-width:600px){.wrap{width:calc(100% - 18px)}}
+@media(min-width:900px) and (orientation:landscape){.dual .readpane>.ask{display:none}.dual .readpane:not(:has(.numbers)) .deskhelp{display:none}}
 </style></head><body>
 <div class="wrap"><header><div class="brand"><div class="logo"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 15a9 9 0 0 1 18 0M3 18h18M7 21h10M12 2v1M3 6l1 1M21 6l-1 1"/><path d="m9 12 2 2 4-4" stroke="white"/></svg></div>하루 한 코스<small>한능검 심화</small></div>
 <div class="row"><button class="small" id="size6" onclick="size6Change()" title="좁게 · 기본 · 넓게">폭 기본</button><button class="flat" onclick="guide()">학습 노트</button><button class="small" onclick="days()">학습 일정</button></div></header>
@@ -116,7 +139,7 @@ function quiz(z,pick,rev){
  (seen?`<div class="resultbox ${ok||!pick?'yes':'no'}" id="feedback"><strong>${rev?'다시 기억해 봐':!pick?'정답 확인':ok?'맞았어!':'다시 짚어볼게'}${ox?'　정답 '+z.o[z.a-1]:''}</strong>${detail}</div>`:'')
 }
 function render(top=true){
- if(drawMemory()){save();window.scrollTo(0,0);if(openCard){let f=$('readResult');if(f&&f.getBoundingClientRect().top>innerHeight-230)window.scrollTo(0,f.getBoundingClientRect().top-innerHeight*.40)}return}
+ if(drawMemory()){save();window.scrollTo(0,0);if(!matchMedia('(min-width:900px) and (orientation:landscape)').matches&&openCard){let f=$('readResult');if(f&&f.getBoundingClientRect().top>innerHeight-230)window.scrollTo(0,f.getBoundingClientRect().top-innerHeight*.40)}return}
  let {r,p,idx,z,k,n,total,rev}=place()
  if(!z){complete();return}
  bar(k,n,total)
@@ -131,7 +154,7 @@ function answer(i){if(queue.length||preview)return;
  let {r,idx,z,rev}=place()
  if(!z||!z.k||rev||r.answers[idx]!=null)return
  if(i!==z.a)addWeak(z);r.answers[idx]=i;render(false)
- requestAnimationFrame(()=>{const f=$('feedback');if(f&&f.getBoundingClientRect().bottom>innerHeight-100)window.scrollBy(0,Math.min(f.getBoundingClientRect().top-10,f.getBoundingClientRect().bottom-innerHeight+115))})
+ requestAnimationFrame(()=>{if(landscape.matches)return;const f=$('feedback');if(f&&f.getBoundingClientRect().bottom>innerHeight-100)window.scrollBy(0,Math.min(f.getBoundingClientRect().top-10,f.getBoundingClientRect().bottom-innerHeight+115))})
 }
 function next(){
  if(preview){startDay();return}
@@ -335,13 +358,38 @@ document.addEventListener('visibilitychange',()=>{
 })
 
 render()
-let width6=1
-try{const v=localStorage.getItem('han.width6');if(['0','1','2'].includes(v))width6=+v}catch{}
-function size6Change(cycle=true){
- if(cycle)width6=(width6+1)%3
- document.documentElement.style.setProperty('--paper',[460,540,660][width6]+'px')
- $('size6').textContent='폭 '+['좁게','기본','넓게'][width6]
- try{localStorage.setItem('han.width6',width6)}catch{}
+const landscape=matchMedia('(min-width:900px) and (orientation:landscape)')
+function fitOriginal(){
+ const panel=document.querySelector('.dual .paperpane')
+ if(!panel)return
+ const frames=panel.querySelectorAll('.sheet')
+ for(const frame of frames){
+  const img=frame.querySelector('img')
+  if(!img.complete){img.onload=fitOriginal;continue}
+  const ratio=img.naturalWidth/img.naturalHeight
+  frame.style.width=landscape.matches&&frames.length===1&&ratio>0?Math.min(panel.clientWidth-40,Math.max(380,(panel.clientHeight-94)*ratio))+'px':'100%'
+ }
 }
-size6Change(false)
+function splitExam(){
+ const card=document.querySelector('#main .card.exam')
+ if(!card||card.classList.contains('dual')||!card.querySelector('.sheet'))return
+ const left=document.createElement('div'),right=document.createElement('div')
+ left.className='paperpane';right.className='readpane'
+ for(const el of [...card.children]){
+  if(el.matches('.sheet,.line,.papers7'))left.append(el)
+  else right.append(el)
+ }
+ if(!right.querySelector('#feedback,#readResult,.verdict')){
+ const ans=right.querySelector('.numbers')
+ if(ans)ans.insertAdjacentHTML('beforebegin','<div class="deskhelp"><b>정답을 골라 봐</b>왼쪽의 문제를 읽고 알맞은 번호를 눌러 봐.</div>')
+ if(ans)right.insertAdjacentHTML('beforeend','<div class="deskhelp">숫자 1~5　선지 선택<br>Enter　답 확인 또는 다음　·　←　이전</div>')
+ }
+ card.classList.add('dual');card.append(left,right)
+ fitOriginal()
+}
+new MutationObserver(splitExam).observe($('main'),{childList:true})
+splitExam()
+window.addEventListener('resize',fitOriginal)
+landscape.addEventListener('change',fitOriginal)
+
 </script></body></html>
