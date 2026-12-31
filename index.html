@@ -18,9 +18,25 @@ dialog{padding:0;color:var(--ink);background:#fff;width:min(640px,96vw);max-widt
 .when{display:flex;align-items:center;justify-content:center;gap:10px;color:var(--teal);font-weight:750;font-size:16px;margin-top:18px}.when strong{font-size:14px;color:var(--sub);padding-left:10px;border-left:1px solid #bfd4cb}.when+.cue{padding-top:14px}.when+.cue p{display:none}@media(max-width:400px){.stage{font-size:13px}.when{font-size:15px;margin-top:12px}.when+.cue{padding-top:10px}.when strong{font-size:13px}} .days button span{min-width:0}.days button small{flex-shrink:0}@media(max-width:380px){.tools{gap:5px}.tools .small{padding:7px 8px}}  
 .route{margin:14px 0}.route>div{display:flex;gap:12px;padding:10px;border-left:3px solid #d8e8df}.route b,.way{color:var(--teal);font-weight:750}.route .here,.way{background:#edf7ee;border-color:var(--teal)}.way{padding:10px 12px;border-radius:12px;margin-bottom:14px;font-size:14px}.route small,.item small{display:block;color:#57706b;font-size:13px;line-height:1.6}.weak{background:#ffe485}.item{margin-top:14px;padding:14px 0;border-top:1px solid #dae6df;line-height:1.65}.item summary{cursor:pointer;font-weight:700;margin-bottom:8px}.item p{margin-top:10px}.item img{max-width:100%}.hint{line-height:1.6}  
 .ask,.phrase p,.verdict p{margin:7px 0;line-height:1.62;font-size:16px}.ask{color:#50665f}.subhead{margin:26px 0 10px;font-size:18px;font-weight:850;color:#116759}.readingRow,.verdict,.phrase{padding:13px 14px;line-height:1.65;font-size:16px;word-break:keep-all;overflow-wrap:anywhere}.readingRow{border-top:1px solid #e5eae5}.phrase{display:flex;align-items:baseline;gap:12px;border-bottom:1px solid #e5eae5;padding-left:2px}.phrase small{color:#197060;font-weight:800}.phrase mark,.readingRow b{font-weight:800}.rightRow,.badRow{background:#e5f5ea;color:#15523c;border-radius:12px;margin:6px 0}.badRow{background:#fff0ea;color:#91381e}.card.exam .way{margin-bottom:9px}.widePaper{min-width:950px}#zoomPaper .sheet{width:100%;max-width:none;margin:12px auto}#zoomPaper img{width:100%;max-width:none}.resultbox #feedback{color:var(--ink)}.resultbox .subhead~div:not(.rightRow,.badRow){color:#253f36}#feedback:has(.verdict){background:white;text-align:left;padding:5px;border:0}.card.exam .numbers{margin-top:14px}
+
+.wrap{width:min(var(--paper,540px),calc(100% - 24px));min-width:0}
+#size6{display:none}
+@media(min-width:601px){
+#size6{display:block;padding:6px 9px;font-size:13px}
+header{height:56px}.brand small{display:none}.brand{font-size:17px}.row{gap:6px}
+.card.exam{padding:14px 17px}.card.exam .way{padding:6px 10px}.exam .ask{font-size:14px;margin:4px 0}
+.card.exam .sheet{margin:8px auto}.card.exam .numbers{max-width:430px;margin:10px auto 0}
+footer{padding:9px 0}footer button{height:48px}footer .primary{font-size:16px}
+#progress{margin:8px 0 13px}.meters{margin-top:8px}
+dialog.zoom{width:min(94vw,760px)}.zoom .inside{padding:0 12px 12px}
+}
+@media(max-width:600px){.wrap{width:calc(100% - 18px)}.card.exam{padding:10px 7px}.brand small{display:none}.row{gap:3px}.exam .sheet{margin:8px 0}.exam .ask{font-size:14px}#foot{gap:5px}}
+@media(max-width:360px){.brand .logo{display:none}.row .flat,.row button.small{font-size:12px;padding:6px}.exam .way{font-size:13px}}
+@media(max-height:520px){footer{padding:4px 0}footer button{height:40px}}
+#zoomPaper.widePaper{min-width:0;width:max(840px,140%)}.zoom .inside>div{max-width:100%}
 </style></head><body>
 <div class="wrap"><header><div class="brand"><div class="logo"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 15a9 9 0 0 1 18 0M3 18h18M7 21h10M12 2v1M3 6l1 1M21 6l-1 1"/><path d="m9 12 2 2 4-4" stroke="white"/></svg></div>하루 한 코스<small>한능검 심화</small></div>
-<div class="row"><button class="flat" onclick="guide()">학습 노트</button><button class="small" onclick="days()">학습 일정</button></div></header>
+<div class="row"><button class="small" id="size6" onclick="size6Change()" title="좁게 · 기본 · 넓게">폭 기본</button><button class="flat" onclick="guide()">학습 노트</button><button class="small" onclick="days()">학습 일정</button></div></header>
 <div id="warn" class="notice"></div><div id="progress"></div><main id="main" aria-live="polite"></main></div>
 <footer><div class="wrap" id="foot"></div></footer>
 <dialog id="pop"></dialog>
@@ -318,4 +334,14 @@ document.addEventListener('visibilitychange',()=>{
  if(!queue.length&&!preview&&!pop.open&&!openCard&&pending().length)beginDue()
 })
 
-render()</script></body></html>
+render()
+let width6=1
+try{const v=localStorage.getItem('han.width6');if(['0','1','2'].includes(v))width6=+v}catch{}
+function size6Change(cycle=true){
+ if(cycle)width6=(width6+1)%3
+ document.documentElement.style.setProperty('--paper',[460,540,660][width6]+'px')
+ $('size6').textContent='폭 '+['좁게','기본','넓게'][width6]
+ try{localStorage.setItem('han.width6',width6)}catch{}
+}
+size6Change(false)
+</script></body></html>
