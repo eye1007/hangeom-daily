@@ -57,6 +57,14 @@ body:has(.dual) .brand small,body:has(#main .route) .brand small{display:inline}
 @media(max-width:899px),(orientation:portrait){.wrap{width:min(660px,calc(100% - 20px))}.dual .paperpane .sheet{width:100%!important}}
 @media(max-width:600px){.wrap{width:calc(100% - 18px)}}
 @media(min-width:900px) and (orientation:landscape){.dual .readpane>.ask{display:none}.dual .readpane:not(:has(.numbers)) .deskhelp{display:none}}
+@media(min-width:900px) and (orientation:landscape){
+body:has(.exam.dual) footer{left:50%;right:auto;transform:translateX(-50%);width:var(--desk);padding:9px 0 calc(9px + env(safe-area-inset-bottom))}
+body:has(.exam.dual) footer .wrap{padding:0;margin-left:auto;margin-right:0;width:var(--rhs);min-width:0}
+body:has(.exam.dual) #foot button{white-space:nowrap;flex-shrink:0;min-width:max-content;padding-inline:12px}
+body:has(.exam.dual) #foot button.prev{width:48px}
+body:has(.exam.dual) #foot .primary{flex:1 1 auto;min-width:max-content}
+}
+@media(min-width:900px) and (max-width:1024px){footer button{font-size:14px}footer .primary{gap:5px}}
 </style></head><body>
 <div class="wrap"><header><div class="brand"><div class="logo"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 15a9 9 0 0 1 18 0M3 18h18M7 21h10M12 2v1M3 6l1 1M21 6l-1 1"/><path d="m9 12 2 2 4-4" stroke="white"/></svg></div>하루 한 코스<small>한능검 심화</small></div>
 <div class="row"><button class="small" id="size6" onclick="size6Change()" title="좁게 · 기본 · 넓게">폭 기본</button><button class="flat" onclick="guide()">학습 노트</button><button class="small" onclick="days()">학습 일정</button></div></header>
